@@ -19,21 +19,18 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        ruby-version: ['3.2.2']
 
     steps:
     - uses: actions/checkout@v4
-    - name: Set up Ruby
-    # To automatically get bug fixes and new Ruby versions for ruby/setup-ruby,
-    # change this to (see https://github.com/ruby/setup-ruby#versioning):
-      uses: ruby/setup-ruby@v1
+    - name: Set up Python
+      uses: actions/setup-python@v5
       with:
-        ruby-version: ${{ matrix.ruby-version }}
-        bundler-cache: true # runs 'bundle install' and caches installed gems automatically
+        python-version: '3.13'
+        cache: pip
+    - name: Install dependencies
+      run: pip install -r requirements.txt
     - name: Build static pages
-      run: bin/static-build
+      run: python build.py
     # No longer necessary when pointed directly from glyph.somerian.net
     # - name: Add project URL prefix
     #   run: bin/add-project-prefix

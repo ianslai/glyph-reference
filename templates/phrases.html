@@ -1,0 +1,36 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <title>Glyph Reference: Phrases By Length</title>
+    {% include "header.html" %}
+  </head>
+  <body>
+
+    <div id="content">
+      <h1>Phrases by Length</h1>
+
+      <ul>
+      {% for length, group in phrases.items() %}
+        <li><a href="#length{{ length }}">{{ length }}-glyph phrases</a>
+      {% endfor %}
+      </ul>
+
+      {% for length, group in phrases.items() %}
+      <h2 id="length{{ length }}">{{ length }}-glyph phrases</h2>
+        <ul class="phrases">
+        {% for phrase in group %}
+          <li>
+            {%- for glyph in phrase %}
+<a href="/glyphs/{{ glyph }}" class="glyph-link"><span class="mini-glyph" data-name="{{ glyph }}"></span></a>
+            {%- endfor %}
+            {% for glyph in phrase %}
+            <a href="/glyphs/{{ glyph }}" class="glyph-link"><span class="glyph-name">{{ glyph|display_name }}</span></a>
+            {% endfor %}
+            <br>
+        {% endfor %}
+        </ul>
+      {% endfor %}
+    </div>
+
+  </body>
+</html>

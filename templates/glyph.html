@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <title>Glyph Reference: {{ glyph|display_name|upper }}</title>
+    {% include "header.html" %}
+  </head>
+  <body>
+
+    <div id="content">
+      <h1>{{ glyph|display_name|upper }}</h1>
+
+      <div class="glyph head" data-name="{{ glyph }}"></div>
+
+      <div id="attributes">
+      {% if desc is not none %}
+      <p>{{ desc|insert_links }}
+      {% endif %}
+
+      {% if homographs %}
+        <p>Homograph{{ 's' if homographs|length > 1 }}:
+        {{ homographs|map('glyph_link')|join(' , ') }}
+      {% endif %}
+
+      {% if antonyms %}
+        <p>Antonym{{ 's' if antonyms|length > 1 }}:
+        {{ antonyms|map('glyph_link')|join(' , ') }}
+      {% endif %}
+
+      {% if shape %}
+        <p>Shape: <a href="/shapes/#{{ shape[0] }}" class="category">{{ shape[1] }}</a>
+      {% endif %}
+
+      {% if segments %}
+        <p>Length: <a href="/segments/#{{ segments[0] }}" class="category">{{ segments[1] }}</a>
+      {% endif %}
+
+      {% if see_alsos %}
+        <p>See also:
+        {% if see_alsos|length == 1 %}
+          {{ see_alsos[0] }}
+        {% else %}
+          <ul>
+            {% for link in see_alsos %}
+            <li>{{ link }}
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endif %}
+
+      {% if phrases %}
+        <p>Associated phrase{{ 's' if phrases|length > 1 }}:
+          <ul>
+            {% for phrase in phrases %}
+            <li>{{ phrase|map('glyph_link')|join(' ') }}
+            {% endfor %}
+          </ul>
+      {% endif %}
+      </div>
+
+    </div>
+  </body>
+</html>

@@ -2,7 +2,7 @@
 <html>
   <head>
     <title>Glyph Reference: Semantic associations</title>
-    <%= erb :header %>
+    {% include "header.html" %}
   </head>
   <body>
 
@@ -15,9 +15,17 @@
 
       <p>Contents:
 
-      <%= @toc %>
+      <ul>
+        {% for id, section in sections.items() %}
+        <li><a href="#{{ id }}">{{ section.title }}</a>
+        {% endfor %}
+      </ul>
 
-      <%= @contents %>
+      {% for id, section in sections.items() %}
+      <h2 id="{{ id }}">{{ section.title }}</h2>
+
+      {{ section.text|insert_links }}
+      {% endfor %}
     </div>
   </body>
 </html>
