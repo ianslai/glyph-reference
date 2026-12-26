@@ -3,31 +3,30 @@
 
   <head>
     <title>Quiz mode</title>
-    <%= erb :header %>
+    {% include "header.html" %}
     <script type="text/javascript" src="/js/quiz.js"></script>
   </head>
   <body>
     <div id="content">
       <div id="quiz-glyphs">
-        <% @all_shapes.each do |shapes| %>
-          <h1 class="quiz-entry" id="glyph-shape-<%= shapes[0] %>">
-            <div class="glyph quiz" data-name="<%= shapes[0] %>"></div>
+        {% for glyphs in shapes %}
+          <h1 class="quiz-entry" id="glyph-shape-{{ glyphs[0] }}">
+            <div class="glyph quiz" data-name="{{ glyphs[0] }}"></div>
             <span class="glyph-name concealed">
               [ ? ? ? ]
             </span>
             <span class="glyph-name revealed hidden">
-              <% shapes.each_with_index do |sym, index|%>
-                <% if index > 0 %>
+              {% for glyph in glyphs %}
+                {% if not loop.first %}
                 /
-                <% end %>
-                <% glyph = @glyph_map[sym] %>
-                <a href="/glyphs/<%= glyph.symbol %>">
-                    <%= glyph.title.upcase %>
+                {% endif %}
+                <a href="/glyphs/{{ glyph }}">
+                    {{ glyph|display_name|upper }}
                 </a>
-              <% end %>
+              {% endfor %}
             </span>
           </h1>
-        <% end %>
+        {% endfor %}
       </div>
       <div id="quiz-bottom-margin"></div>
       <div id="quiz-actions">

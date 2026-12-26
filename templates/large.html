@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <title>Glyph Reference: {{ title }}</title>
+    {% include "header.html" %}
+  </head>
+  <body>
+
+    <div id="content">
+      <h1>{{ header }}</h1>
+
+      {% if desc is defined %}
+      <p>{{ desc }}</p>
+      {% endif %}
+
+      <div id="large">
+        {% for glyph in glyphs %}
+          <a href="/glyphs/{{ glyph }}">
+            <div class="glyph-container">
+              <div class="glyph" data-name="{{ glyph }}"></div><br>
+              <span class="glyph-name">{{ glyph|display_name }}</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+  </body>
+</html>
