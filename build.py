@@ -138,6 +138,18 @@ def check_names(
         sys.exit("\n".join(errors))
 
 
+def check_categories(segments: dict[str, Category]) -> None:
+    """Stop the build if any glyph is missing from the shapes or segments listing."""
+    errors = [
+        f"{table}: missing glyph '{glyph}'"
+        for table, categories in [("SHAPE_TYPES", SHAPE_TYPES), ("SEGMENTS", segments)]
+        for glyph in GLYPHS
+        if not find_categories(glyph, categories)
+    ]
+    if errors:
+        sys.exit("\n".join(errors))
+
+
 # --- Looking up glyphs ---
 
 def display_name(glyph: Glyph) -> str:
@@ -164,14 +176,15 @@ def antonyms(glyph: Glyph) -> list[Glyph]:
     return sorted(found)
 
 
-def find_category(
+def find_categories(
     glyph: Glyph, categories: dict[str, Category]
-) -> tuple[str, str] | None:
-    """The (id, description) of the first category listing the glyph, if any."""
-    for id, category in categories.items():
-        if glyph in flatten(category["glyphs"]):
-            return id, category["desc"]
-    return None
+) -> list[tuple[str, str]]:
+    """The (id, description) of every category that lists the glyph."""
+    return [
+        (id, category["desc"])
+        for id, category in categories.items()
+        if glyph in flatten(category["glyphs"])
+    ]
 
 
 # --- Generating HTML ---
@@ -209,6 +222,7 @@ def pages() -> Iterator[Page]:
     semantic = load_sections("semantic.txt")
     check_names(phrases, descriptions, semantic)
     segments = segment_categories()
+    check_categories(segments)
 
     yield "", "home.html", {}
 
@@ -224,8 +238,8 @@ def pages() -> Iterator[Page]:
             "desc": descriptions[glyph]["text"] if glyph in descriptions else None,
             "homographs": homographs(glyph),
             "antonyms": antonyms(glyph),
-            "shape": find_category(glyph, SHAPE_TYPES),
-            "segments": find_category(glyph, segments),
+            "shapes": find_categories(glyph, SHAPE_TYPES),
+            "segments": find_categories(glyph, segments),
             "see_alsos": see_also_links(glyph, semantic),
             "phrases": [phrase for phrase in phrases if glyph in phrase],
         }

@@ -26,13 +26,15 @@
         {{ antonyms|map('glyph_link')|join(' , ') }}
       {% endif %}
 
-      {% if shape %}
-        <p>Shape: <a href="/shapes/#{{ shape[0] }}" class="category">{{ shape[1] }}</a>
-      {% endif %}
+        <p>Shape{{ 's' if shapes|length > 1 }}:
+        {% for id, name in shapes %}
+        <a href="/shapes/#{{ id }}" class="category">{{ name }}</a>{{ ',' if not loop.last }}
+        {% endfor %}
 
-      {% if segments %}
-        <p>Length: <a href="/segments/#{{ segments[0] }}" class="category">{{ segments[1] }}</a>
-      {% endif %}
+        <p>Length:
+        {% for id, name in segments %}
+        <a href="/segments/#{{ id }}" class="category">{{ name }}</a>{{ ',' if not loop.last }}
+        {% endfor %}
 
       {% if see_alsos %}
         <p>See also:

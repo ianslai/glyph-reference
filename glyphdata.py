@@ -310,7 +310,7 @@ SHAPE_TYPES: dict[str, Category] = {
         "desc": "V-shaped",
         "glyphs": [
             ["attack", "war", "defend"],
-            ["live", "breathe", "die", "self", "individual"],
+            ["live", "breathe", "die", "death", "self", "individual"],
             ["more", "less", "old", "new", "inside", "not"],
             ["grow", "reduce", "contract"],
             ["distance", "outside", "path", "barrier", "destination", "easy"],
@@ -330,7 +330,9 @@ SHAPE_TYPES: dict[str, Category] = {
 
     "spiral": {
         "desc": "Spiral",
-        "glyphs": [["search", "contemplate", "enlightened", "enlightenment", "unbounded"]],
+        "glyphs": [
+            ["search", "seek", "contemplate", "enlightened", "enlightenment", "unbounded"],
+        ],
     },
 
     "bowtie": {
@@ -367,7 +369,8 @@ SEGMENTS: dict[int, list[Glyph]] = {
     1: ["forget", "gain", "ignore", "link", "lose", "see", "simple"],
     2: [
         "advance", "clear", "distance", "outside", "destination", "grow", "inside",
-        "less", "more", "new", "old", "reduce", "retreat", "self", "them", "use",
+        "less", "more", "new", "old", "reduce", "retreat", "self", "them", "us",
+        "use",
     ],
     3: [
         "adapt", "answer", "barrier", "begin", "body", "change", "complex", "courage",
@@ -384,8 +387,9 @@ SEGMENTS: dict[int, list[Glyph]] = {
     ],
     5: [
         "abandon", "after", "again", "before", "capture", "civilization", "conflict",
-        "destiny", "end", "field", "human", "liberate", "lie", "live-again", "nature",
-        "rebel", "resistance", "restraint", "together", "xm",
+        "destiny", "end", "field", "human", "intelligence", "liberate", "lie",
+        "live-again", "mystery", "nature", "rebel", "resistance", "restraint",
+        "together", "xm",
     ],
     6: [
         "all", "collective", "harm", "journey", "nzeer", "separate", "shapers",
@@ -393,11 +397,11 @@ SEGMENTS: dict[int, list[Glyph]] = {
     ],
     7: [
         "chaos", "contemplate", "enlightened", "enlightenment", "interrupt", "key",
-        "perfection", "presence",
+        "perfection", "presence", "sustain", "technology",
     ],
     8: [
         "clear-all", "idea", "legacy", "love", "osiris", "peace", "perspective",
-        "portal", "sustain",
+        "portal",
     ],
     9: ["open-all"],
     10: ["nemesis", "refresh", "star", "unbounded"],
